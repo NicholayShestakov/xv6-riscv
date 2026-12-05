@@ -49,6 +49,7 @@ sys_remove_A_D()
   argint(2, &bit_mask);
 
   if (length == 0) {
+    printk("Length of buffer must not be zero\n");
     return -1;
   }
 
@@ -60,6 +61,8 @@ sys_remove_A_D()
     return -1;
   }
 
-  if (remove_flags(addr, current_pagetable, length, bit_mask) == -1)
+  if (remove_flags(addr, current_pagetable, length, bit_mask) == -1) {
     return -1;
+  }
+  return 0;
 }
