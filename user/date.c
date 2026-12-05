@@ -43,10 +43,10 @@ convert_to_beautiful_datetime_format(uint64 *nanoseconds)
   if (month < 10) {
     printf("0");
   }
-  printf("%lu.%lu", month, years);
+  printf("%lu.%lu ", month, years);
 
   if ((hours % 24) < 10) {
-    printf(" 0");
+    printf("0");
   }
   printf("%lu:", hours % 24);
 
