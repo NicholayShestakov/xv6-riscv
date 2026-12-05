@@ -59,7 +59,7 @@ sys_remove_A_D()
     return -1;
   }
 
-  if (bit_mask != PTE_D || bit_mask != PTE_A || bit_mask != (PTE_A | PTE_D)) {
+  if (bit_mask != PTE_D && bit_mask != PTE_A && bit_mask != (PTE_A | PTE_D)) {
     printk("BitMask is not valid\n");
     return -1;
   }

@@ -135,15 +135,8 @@ static uint64 (*syscalls[])(void) = {
   [SYS_close]   = sys_close,
   [SYS_sync]    = sys_sync,
   [SYS_print_pagetable] = sys_print_pagetable,
-<<<<<<< HEAD
   [SYS_access_change_check] = sys_access_change_check,
-=======
-  [SYS_remove_A_D] = sys_remove_A_D,
-<<<<<<< HEAD
->>>>>>> 6ea96ee (did remove A_D function)
-=======
-  [SYS_access_change_check] = sys_access_change_check,
->>>>>>> bccac60 (Add access and change check syscall)
+  [SYS_remove_A_D] = sys_remove_A_D
   // clang-format on
 };
 

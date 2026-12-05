@@ -23,5 +23,4 @@
 #define SYS_sync                22
 #define SYS_print_pagetable     23
 #define SYS_access_change_check 24
-#define SYS_remove_A_D      25
-
+#define SYS_remove_A_D          25

@@ -18,17 +18,17 @@ void
 print_ptr_info(void *ptr, int size)
 {
   int a_info = access_change_check(ptr_to_page(ptr), size, PTE_A);
-  int d_info = access_change_check(ptr_to_page(ptr), size, PTE_D); 
+  int d_info = access_change_check(ptr_to_page(ptr), size, PTE_D);
   if (a_info == 1) {
     printf("page is acessed\n");
-  } else if (a_info == 0){
+  } else if (a_info == 0) {
     printf("page is not acessed\n");
   } else {
     printf("error\n");
   }
   if (d_info == 1) {
     printf("page is dirty\n");
-  } else if(d_info == 0) {
+  } else if (d_info == 0) {
     printf("page is not dirty\n");
   } else {
     printf("error\n");
@@ -101,6 +101,12 @@ pagetest()
   free(heap_arr);
   printf(
     "\nFREED HEAP ARRAY-------------------------------------------------\n\n");
+  print_pagetable();
+
+  remove_A_D(ptr_to_page(heap_arr), pages_num * 1024 * sizeof(int),
+             PTE_A + PTE_D);
+  printf(
+    "\nREMOVED HEAP FLAGS-----------------------------------------------\n\n");
   print_pagetable();
 }
 
