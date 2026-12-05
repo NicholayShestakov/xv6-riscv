@@ -105,6 +105,7 @@ extern uint64 sys_close(void);
 extern uint64 sys_sync(void);
 extern uint64 sys_print_pagetable(void);
 extern uint64 sys_access_change_check(void);
+extern uint64 sys_remove_A_D(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -133,7 +134,11 @@ static uint64 (*syscalls[])(void) = {
   [SYS_close]   = sys_close,
   [SYS_sync]    = sys_sync,
   [SYS_print_pagetable] = sys_print_pagetable,
+<<<<<<< HEAD
   [SYS_access_change_check] = sys_access_change_check,
+=======
+  [SYS_remove_A_D] = sys_remove_A_D,
+>>>>>>> 6ea96ee (did remove A_D function)
   // clang-format on
 };
 

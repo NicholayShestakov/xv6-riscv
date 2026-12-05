@@ -45,3 +45,4 @@ entry("uptime");
 entry("sync");
 entry("print_pagetable");
 entry("access_change_check");
+entry("remove_A_D");
