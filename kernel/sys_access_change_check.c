@@ -52,7 +52,7 @@ sys_access_change_check(void)
     return -1;
   pagetable_t pagetable = p->pagetable;
   uint64 psz = p->sz;
-  if (buf < (uint64)pagetable || buf + len > (uint64)pagetable + psz)
+  if (buf < 0 || buf + len > psz)
     return -1;
 
   return access_change_check(pagetable, psz, buf, len, byte_mask);
