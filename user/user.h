@@ -26,7 +26,7 @@ int pause(int);
 int uptime(void);
 int sync(void);
 int print_pagetable(void);
-int remove_A_D(uint64, int, long);
+int remove_A_D(uint64, int, int);
 
 // ulib.c
 int stat(const char *, struct stat *);
