@@ -16,6 +16,7 @@ remove_flags(uint64 virtual_buffer_adress, pagetable_t pagetable,
     va0 = PGROUNDDOWN(virtual_buffer_adress);
     pa0 = walkaddr(pagetable, va0);
     if (pa0 == 0) {
+      printk("There is no physical page mapped with current virtual\n");
       return -1;
     }
 
@@ -54,14 +55,17 @@ sys_remove_A_D()
   }
 
   if (!((0 <= addr) && (addr + length <= current_proccess->sz))) {
+    printk("Buffer addres is not in current proc virtual space\n");
     return -1;
   }
 
   if (bit_mask != PTE_D || bit_mask != PTE_A || bit_mask != (PTE_A | PTE_D)) {
+    printk("BitMask is not valid\n");
     return -1;
   }
 
   if (remove_flags(addr, current_pagetable, length, bit_mask) == -1) {
+    printk("something went wrong in removing flags function\n");
     return -1;
   }
   return 0;
