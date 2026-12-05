@@ -52,7 +52,7 @@ sys_remove_A_D()
     return -1;
   }
 
-  if (!((0 <= addr) && (addr + length >= current_proccess->sz))) {
+  if (!((0 <= addr) && (addr + length <= current_proccess->sz))) {
     return -1;
   }
 
