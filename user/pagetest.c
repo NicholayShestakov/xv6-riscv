@@ -1,11 +1,18 @@
 #include "kernel/types.h"
 #include "kernel/fcntl.h"
+#include "kernel/riscv.h"
 #include "user/user.h"
 
 #define pages_num 3 // in fact, malloc allocates at least 16
 // sys_remove_A_D
 int global_int = 42;
 char global_char = '!';
+
+uint64
+ptr_to_page(void *ptr)
+{
+  return ((uint64)ptr) & ~0xFFFULL;
+}
 
 void
 pagetest()
@@ -56,12 +63,32 @@ pagetest()
   printf(
     "\nREAD HEAP ARRAY--------------------------------------------------\n\n");
   print_pagetable();
+  if (access_change_check(ptr_to_page(heap_arr), sizeof(heap_arr), PTE_A)) {
+    printf("Heap is acessed\n");
+  } else {
+    printf("Heap is not acessed\n");
+  }
+  if (access_change_check(ptr_to_page(heap_arr), sizeof(heap_arr), PTE_D)) {
+    printf("Heap is dirty\n");
+  } else {
+    printf("Heap is not dirty\n");
+  }
   for (int i = 0; i < pages_num * 1024; i++) {
     heap_arr[i] = i;
   }
   printf(
     "\nCHANGED HEAP ARRAY-----------------------------------------------\n\n");
   print_pagetable();
+  if (access_change_check(ptr_to_page(heap_arr), sizeof(heap_arr), PTE_A)) {
+    printf("Heap is acessed\n");
+  } else {
+    printf("Heap is not acessed\n");
+  }
+  if (access_change_check(ptr_to_page(heap_arr), sizeof(heap_arr), PTE_D)) {
+    printf("Heap is dirty\n");
+  } else {
+    printf("Heap is not dirty\n");
+  }
   free(heap_arr);
   printf(
     "\nFREED HEAP ARRAY-------------------------------------------------\n\n");
