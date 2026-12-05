@@ -44,3 +44,4 @@ entry("pause");
 entry("uptime");
 entry("sync");
 entry("print_pagetable");
+entry("remove_A_D");
