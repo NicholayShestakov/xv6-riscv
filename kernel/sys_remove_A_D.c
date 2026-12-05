@@ -43,8 +43,6 @@ sys_remove_A_D()
   int length;  // длина буфера
   int bit_mask;
 
-  // указатель  00000010 - должен быть  только A , 00000001 - должен быть только D , 00000011 - должен быть Оба
-
   argaddr(0, &addr);
   argint(1, &length);
   argint(2, &bit_mask);

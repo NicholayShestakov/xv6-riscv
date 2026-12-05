@@ -53,7 +53,7 @@ pagetest()
   global_int = 3;
   global_char = '?';
   printf(
-    "\nMODIFEID GLOBAL VARIABLES-----------------------------------------\n\n");
+    "\nMODIFEID GLOBAL VARIABLES----------------------------------------\n\n");
   print_pagetable();
   PRINT_INFO(&global_int);
   int stack_int = 888;
