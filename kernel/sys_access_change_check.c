@@ -7,21 +7,13 @@
 #include "defs.h"
 
 int
-access_change_check(pagetable_t pagetable, uint64 psz, uint64 bufva, uint64 len,
+access_change_check(pagetable_t pagetable, uint64 bufva, uint64 len,
                     int byte_mask)
 {
-  uint64 n, va0, pa0;
+  uint64 n, va0;
 
   while (len > 0) {
     va0 = PGROUNDDOWN(bufva);
-
-    pa0 = walkaddr(pagetable, va0);
-    if (pa0 == 0) {
-      if ((pa0 = vmfault(pagetable, psz, va0, 0)) == 0) {
-        printk("ac_check error: vmfault error\n");
-        return -1;
-      }
-    }
 
     n = PGSIZE - (bufva - va0);
     if (n > len)
@@ -62,5 +54,5 @@ sys_access_change_check(void)
     return -1;
   }
 
-  return access_change_check(pagetable, psz, buf, len, byte_mask);
+  return access_change_check(pagetable, buf, len, byte_mask);
 }
