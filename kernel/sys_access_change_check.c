@@ -33,8 +33,8 @@ sys_access_change_check(void)
 {
   int len, byte_mask;
   uint64 buf;
-  argint(0, &len);
-  argaddr(1, &buf);
+  argaddr(0, &buf);
+  argint(1, &len);
   argint(2, &byte_mask);
 
   if (byte_mask & ~(PTE_A | PTE_D)) {
