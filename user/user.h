@@ -26,6 +26,7 @@ int pause(int);
 int uptime(void);
 int sync(void);
 int print_pagetable(void);
+int access_change_check(uint64, int, int);
 
 // ulib.c
 int stat(const char *, struct stat *);
