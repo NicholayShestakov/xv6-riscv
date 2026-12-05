@@ -44,7 +44,7 @@ sys_access_change_check(void)
   argaddr(1, &buf);
   argint(2, &byte_mask);
 
-  if (byte_mask & ((0L << 6) | (0L << 7)))
+  if (byte_mask & ~(PTE_A | PTE_D))
     return -1;
 
   struct proc *p = myproc();
