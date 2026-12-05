@@ -10,7 +10,7 @@ int
 access_change_check(pagetable_t pagetable, uint64 psz, uint64 bufva, uint64 len,
                     int byte_mask)
 {
-  uint64 n, va0, pa0;
+  uint64 va0, pa0;
 
   while (len > 0) {
     va0 = PGROUNDDOWN(bufva);
@@ -22,14 +22,11 @@ access_change_check(pagetable_t pagetable, uint64 psz, uint64 bufva, uint64 len,
       }
     }
 
-    n = PGSIZE - (bufva - va0);
-    if (n > len)
-      n = len;
     pte_t *pte = walk(pagetable, va0, 0);
     if (*pte & byte_mask)
       return 1;
 
-    len -= n;
+    len -= PGSIZE;
     bufva = va0 + PGSIZE;
   }
   return 0;
