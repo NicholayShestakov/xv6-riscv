@@ -17,15 +17,19 @@ ptr_to_page(void *ptr)
 void
 print_ptr_info(void *ptr, int size)
 {
-  if (access_change_check(ptr_to_page(ptr), size, PTE_A)) {
+  if (access_change_check(ptr_to_page(ptr), size, PTE_A) == 1) {
     printf("page is acessed\n");
-  } else {
+  } else if (access_change_check(ptr_to_page(ptr), size, PTE_A) == 0){
     printf("page is not acessed\n");
-  }
-  if (access_change_check(ptr_to_page(ptr), size, PTE_D)) {
-    printf("page is dirty\n");
   } else {
+    printf("error\n");
+  }
+  if (access_change_check(ptr_to_page(ptr), size, PTE_D) == 1) {
+    printf("page is dirty\n");
+  } else if(access_change_check(ptr_to_page(ptr), size, PTE_D) == 0) {
     printf("page is not dirty\n");
+  } else {
+    printf("error\n");
   }
 }
 
