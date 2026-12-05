@@ -18,6 +18,7 @@ access_change_check(pagetable_t pagetable, uint64 psz, uint64 bufva, uint64 len,
     pa0 = walkaddr(pagetable, va0);
     if (pa0 == 0) {
       if ((pa0 = vmfault(pagetable, psz, va0, 0)) == 0) {
+        printk("ac_check error: vmfault error\n");
         return -1;
       }
     }
@@ -44,16 +45,22 @@ sys_access_change_check(void)
   argaddr(1, &buf);
   argint(2, &byte_mask);
 
-  if (byte_mask & ~(PTE_A | PTE_D))
+  if (byte_mask & ~(PTE_A | PTE_D)) {
+    printk("ac_check error: incorrect byte mask\n");
     return -1;
+  }
 
   struct proc *p = myproc();
-  if (p == 0)
+  if (p == 0) {
+    printk("ac_check error: not a process\n");
     return -1;
+  }
   pagetable_t pagetable = p->pagetable;
   uint64 psz = p->sz;
-  if (buf < 0 || buf + len > psz)
+  if (buf < 0 || buf + len > psz) {
+    printk("ac_check error: buffer is beyond process space\n");
     return -1;
+  }
 
   return access_change_check(pagetable, psz, buf, len, byte_mask);
 }
